@@ -1,7 +1,11 @@
+using CargoTrack.Business.Services.Users;
+using CargoTrack.Business.Validators.Users;
 using CargoTrack.DataAccess.Context;
 using CargoTrack.Entity.Entities;
+using FluentValidation;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -9,8 +13,23 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 {
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
 });
-builder.Services.AddIdentity<AppUser,AppRole>()
+
+builder.Services.AddIdentity<AppUser, AppRole>(options =>
+{
+    options.Password.RequiredLength = 6;
+    options.Password.RequireNonAlphanumeric = false;
+})
     .AddEntityFrameworkStores<AppDbContext>();
+
+builder.Services.ConfigureApplicationCookie(config =>
+{
+    config.LoginPath = "/Login/Index";
+    config.LogoutPath = "/Login/Logout";
+    config.AccessDeniedPath = "/Home/AccessDenied";
+});
+
+builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddValidatorsFromAssemblyContaining<RegisterUserValidator>();
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();

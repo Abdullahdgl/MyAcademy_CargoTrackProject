@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using CargoTrack.WebUI.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CargoTrack.WebUI.Controllers
@@ -27,6 +28,16 @@ namespace CargoTrack.WebUI.Controllers
         public IActionResult Error()
         {
             return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+        }
+
+        public IActionResult AccessDenied()
+        {
+            return View();
+        }
+        [Authorize(Roles ="Admin")]
+        public IActionResult AdminOnly()
+        {
+            return View();
         }
     }
 }

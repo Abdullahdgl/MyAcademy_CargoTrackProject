@@ -1,0 +1,36 @@
+﻿@model RegisterUserDto
+
+@{
+    ViewData["Title"] = "Kayıt ol";
+}
+
+
+<h3>Kayıt Ol</h3>
+<form asp-action="Index" method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="FirstName" >Ad</label>
+        <input asp-for="FirstName" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label class="mb-3">Soyad</label>
+        <input asp-for="LastName" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Email">E-Mail</label>
+        <input asp-for="Email"  class="form-control"/>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Password">Şifre</label>
+        <input asp-for="Password" type="password" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Password">Şifre Tekrar</label>
+        <input asp-for="ConfirmPassword" type="password" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Kaydet</button>
+
+</form>
+
