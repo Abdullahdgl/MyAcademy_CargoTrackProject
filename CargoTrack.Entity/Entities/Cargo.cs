@@ -38,6 +38,10 @@ namespace CargoTrack.Entity.Entities
 
 		public Guid DestinationBranchId { get; set; }
 		public virtual Branch DestinationBranch { get; set; } = null!;
+		public virtual ICollection<CargoMovement> Movements { get; set; } = new List<CargoMovement>();
+		public virtual ICollection<Delivery> Deliveries { get; set; } = new List<Delivery>();
+
+		public virtual ICollection<DeliveryException> DeliveryExceptions { get; set; } = new List<DeliveryException>();
 
 
 	}
