@@ -15,6 +15,7 @@ namespace CargoTrack.Entity.Entities
 		public virtual ICollection<Cargo> SentCargos { get; set; } = new List<Cargo>();
 		public virtual ICollection<Cargo> ReceivedCargos { get; set; } = new List<Cargo>();
 		public virtual Employee? Employee { get; set; }
+		public virtual ICollection<AuditLog> AuditLogs { get; set; } = new List<AuditLog>();
 
 	}
 }

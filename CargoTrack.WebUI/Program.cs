@@ -1,6 +1,8 @@
+using CargoTrack.Business.Services.Cities;
 using CargoTrack.Business.Services.Users;
 using CargoTrack.Business.Validators.Users;
 using CargoTrack.DataAccess.Context;
+using CargoTrack.DataAccess.Repositories.Cities;
 using CargoTrack.Entity.Entities;
 using FluentValidation;
 using Microsoft.AspNetCore.Identity;
@@ -29,6 +31,9 @@ builder.Services.ConfigureApplicationCookie(config =>
 });
 
 builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<ICityRepository, CityRepository>();
+builder.Services.AddScoped<ICityService, CityService>();
+
 builder.Services.AddValidatorsFromAssemblyContaining<RegisterUserValidator>();
 
 // Add services to the container.

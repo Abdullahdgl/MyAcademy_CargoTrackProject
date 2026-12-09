@@ -42,6 +42,7 @@ namespace CargoTrack.Entity.Entities
 		public virtual ICollection<Delivery> Deliveries { get; set; } = new List<Delivery>();
 
 		public virtual ICollection<DeliveryException> DeliveryExceptions { get; set; } = new List<DeliveryException>();
+		public virtual CargoPrice? CargoPrice { get; set; }
 
 
 	}
