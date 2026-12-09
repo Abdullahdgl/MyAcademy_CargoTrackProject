@@ -57,6 +57,9 @@ app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
 
+app.MapControllerRoute(
+	name: "areas",
+	pattern: "{area:exists}/{controller=Home}/{action=Index}/{id?}");
 
 app.MapControllerRoute(
     name: "default",
@@ -72,6 +75,28 @@ using (var scope = app.Services.CreateScope())
         if(!await roleManager.RoleExistsAsync(role))
         {
             await roleManager.CreateAsync(new AppRole { Name = role });
+        }
+
+    }
+
+    var userManager = scope.ServiceProvider.GetRequiredService<UserManager<AppUser>>();
+    const string adminEmail = "admin@cargo.com";
+    var admin = await userManager.FindByEmailAsync(adminEmail);
+    if (admin is null)
+    {
+        admin = new AppUser
+        {
+            UserName = adminEmail,
+            Email = adminEmail,
+            FirstName = "Genel",
+            LastName = "Merkez",
+            EmailConfirmed = true
+        };
+
+        var created = await userManager.CreateAsync(admin, "Test1234");
+        if (created.Succeeded)
+        {
+            await userManager.AddToRoleAsync(admin, "Admin");
         }
 
     }
