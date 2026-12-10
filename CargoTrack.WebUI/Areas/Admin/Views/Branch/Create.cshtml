@@ -1,0 +1,19 @@
+﻿@model CreateBranchDto
+@{
+    ViewData["Title"] = "Şube ekle";
+}
+<h1>Şube ekle</h1>
+<form asp-action="Create" method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="Name">Şube</label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="CityId">Şehir</label>
+        <select asp-for="CityId" asp-items="ViewBag.Cities" class="form-control">
+            <option value="">Seç</option>
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Kaydet</button>
+</form>

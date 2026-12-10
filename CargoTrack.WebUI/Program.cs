@@ -1,4 +1,11 @@
 using CargoTrack.Business.Services.Cities;
+using CargoTrack.Business.Services.Branches;
+//using CargoTrack.Business.Services.TransferCenters;
+//using CargoTrack.Business.Services.Employees;
+using CargoTrack.DataAccess.Repositories.Branches;
+//using CargoTrack.DataAccess.Repositories.TransferCenters;
+//using CargoTrack.DataAccess.Repositories.Employees;
+
 using CargoTrack.Business.Services.Users;
 using CargoTrack.Business.Validators.Users;
 using CargoTrack.DataAccess.Context;
@@ -33,6 +40,20 @@ builder.Services.ConfigureApplicationCookie(config =>
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<ICityRepository, CityRepository>();
 builder.Services.AddScoped<ICityService, CityService>();
+
+builder.Services.AddScoped<IBranchRepository, BranchRepository>();
+builder.Services.AddScoped<IBranchService, BranchService>();
+
+
+
+//builder.Services.AddScoped<ITransferCenterRepository, TransferCenterRepository>();
+//builder.Services.AddScoped<ITransferCenterService, TransferCenterService>();
+//builder.Services.AddScoped<IEmployeeRepository, EmployeeRepository>();
+//builder.Services.AddScoped<IEmployeeService, EmployeeService>();
+
+
+
+
 
 builder.Services.AddValidatorsFromAssemblyContaining<RegisterUserValidator>();
 
