@@ -1,0 +1,26 @@
+﻿@model List<ResultTransferCenterDto>
+@{
+    ViewData["Title"] = "Transfer merkezleri";
+}
+<h1>Transfer merkezleri</h1>
+<a asp-action="Create">Yeni transfer merkezi</a>
+<table class="table">
+    <thead>
+        <tr><th>Ad</th><th>Şehir</th><th></th></tr>
+    </thead>
+    <tbody>
+        @foreach (var center in Model)
+        {
+            <tr>
+                <td>@center.Name</td>
+                <td>@center.CityName</td>
+                <td>
+                    <a asp-action="Update" asp-route-id="@center.Id">Düzenle</a>
+                    <form asp-action="Delete" asp-route-id="@center.Id" method="post" style="display:inline">
+                        <button type="submit">Sil</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

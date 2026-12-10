@@ -3,7 +3,7 @@ using CargoTrack.Business.Services.Branches;
 //using CargoTrack.Business.Services.TransferCenters;
 //using CargoTrack.Business.Services.Employees;
 using CargoTrack.DataAccess.Repositories.Branches;
-//using CargoTrack.DataAccess.Repositories.TransferCenters;
+using CargoTrack.DataAccess.Repositories.TransferCenters;
 //using CargoTrack.DataAccess.Repositories.Employees;
 
 using CargoTrack.Business.Services.Users;
@@ -14,6 +14,7 @@ using CargoTrack.Entity.Entities;
 using FluentValidation;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using CargoTrack.Business.Services.TransferCenters;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -46,8 +47,8 @@ builder.Services.AddScoped<IBranchService, BranchService>();
 
 
 
-//builder.Services.AddScoped<ITransferCenterRepository, TransferCenterRepository>();
-//builder.Services.AddScoped<ITransferCenterService, TransferCenterService>();
+builder.Services.AddScoped<ITransferCenterRepository, TransferCenterRepository>();
+builder.Services.AddScoped<ITransferCenterService, TransferCenterService>();
 //builder.Services.AddScoped<IEmployeeRepository, EmployeeRepository>();
 //builder.Services.AddScoped<IEmployeeService, EmployeeService>();
 
